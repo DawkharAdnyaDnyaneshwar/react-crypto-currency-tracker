@@ -1,5 +1,5 @@
 import './index.css'
-import CryptocurrenciesList from '../CryptocurrencyList'
+import CryptocurrenciesList from '../CryptocurrenciesList'
 
 const CryptocurrencyTracker = () => (
   <div className="main-container">
