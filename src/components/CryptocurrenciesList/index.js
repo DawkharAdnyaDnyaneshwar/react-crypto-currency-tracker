@@ -12,7 +12,7 @@ class CryptocurrenciesList extends Component {
 
   getCryptoCurrencyDetail = async () => {
     const response = await fetch(
-      ' https://apis.ccbp.in/crypto-currency-converter',
+      'https://apis.ccbp.in/crypto-currency-converter',
     )
     const data = await response.json()
 
@@ -30,23 +30,27 @@ class CryptocurrenciesList extends Component {
   render() {
     const {cryptoCurrencyList, isLoading} = this.state
     return isLoading ? (
-      <Loader type="Rings" color="#ffffff" height={80} width={80} />
+      <div data-testid="loader">
+        <Loader type="Rings" color="#ffffff" height={80} width={80} />
+      </div>
     ) : (
       <div className="crypto-currency-tracker-container">
-        <h1 className="heading">Crypto currency Tracker</h1>
+        <h1 className="heading">Cryptocurrency Tracker</h1>
         <img
           src="https://assets.ccbp.in/frontend/react-js/cryptocurrency-bg.png"
           alt="cryptocurrency"
           className="crypto-currency-img"
         />
         <div className="crypto-currency-list-container">
-          <div className="table-header-container">
-            <h2 className="table-header">Coin Type</h2>
-            <div className="usd-euro-container">
+          <ul className="table-header-container">
+            <li>
+              <h2 className="table-header">Coin Type</h2>
+            </li>
+            <li className="usd-euro-container">
               <h2 className="table-header">USD</h2>
               <h2 className="table-header">EURO</h2>
-            </div>
-          </div>
+            </li>
+          </ul>
           <ul className="list-container">
             {cryptoCurrencyList.map(eachItem => (
               <CryptocurrencyItem key={eachItem.id} item={eachItem} />
